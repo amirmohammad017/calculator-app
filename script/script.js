@@ -56,7 +56,48 @@ const addNewCharacter = (str_input) => {
   }
   updateDisplay_currentNumber(str_current_number);
 };
+// Calculations
+const calculation = (
+  str_previous_number,
+  str_current_number,
+  str_operation
+) => {
+  const prev_number =
+    str_previous_number == null ? null : Number(str_previous_number);
+  const curr_number = Number(str_current_number);
+  // console.log(prev_number, curr_number);
 
+  let res = null;
+  if (!prev_number) {
+    res = curr_number;
+    console.log(prev_number, curr_number, res);
+    console.log(typeof res);
+  } else {
+    switch (str_operation) {
+      case null:
+        res = curr_number;
+        break;
+      case "plus":
+        res = prev_number + curr_number;
+        break;
+      case "minus":
+        res = prev_number - curr_number;
+        break;
+      case "multiple":
+        res = prev_number * curr_number;
+        break;
+      case "devide":
+        res = curr_number == 0 ? null : prev_number / curr_number;
+        break;
+
+      default:
+        break;
+    }
+  }
+  console.log(typeof res);
+
+  return typeof res != "number" ? "Format error" : res;
+};
 // Events
 input_numbers.forEach((item) => {
   item.addEventListener("click", () => {
@@ -77,26 +118,54 @@ dotBtn.addEventListener("click", () => {
   }
 });
 plusBtn.addEventListener("click", () => {
-  calculation(str_previous_number, str_current_number, str_operation);
+  const result = calculation(
+    str_previous_number,
+    str_current_number,
+    str_operation
+  );
   str_operation = "plus";
+  str_current_number = "0";
+  str_previous_number = result.toString();
+
   updateDisplay_currentNumber(str_current_number);
-  updateDisplay_previousNumber(str_previous_number, str_operation);
+  updateDisplay_previousNumber(result.toString(), str_operation);
 });
 minusBtn.addEventListener("click", () => {
-  calculation(str_previous_number, str_current_number, str_operation);
+  const result = calculation(
+    str_previous_number,
+    str_current_number,
+    str_operation
+  );
+  console.log(result);
+
   str_operation = "minus";
+  str_current_number = "0";
+  str_previous_number = result.toString();
+
   updateDisplay_currentNumber(str_current_number);
-  updateDisplay_previousNumber(str_previous_number, str_operation);
+  updateDisplay_previousNumber(result.toString(), str_operation);
 });
 multipleBtn.addEventListener("click", () => {
-  calculation(str_previous_number, str_current_number, str_operation);
+  const result = calculation(
+    str_previous_number,
+    str_current_number,
+    str_operation
+  );
   str_operation = "multiple";
+  str_current_number = "0";
+  str_previous_number = result.toString();
   updateDisplay_currentNumber(str_current_number);
   updateDisplay_previousNumber(str_previous_number, str_operation);
 });
 devideBtn.addEventListener("click", () => {
-  calculation(str_previous_number, str_current_number, str_operation);
+  const result = calculation(
+    str_previous_number,
+    str_current_number,
+    str_operation
+  );
   str_operation = "devide";
+  str_current_number = "0";
+  str_previous_number = result.toString();
   updateDisplay_currentNumber(str_current_number);
-  updateDisplay_previousNumber(str_previous_number, str_operation);
+  updateDisplay_previousNumber(result.toString(), str_operation);
 });
