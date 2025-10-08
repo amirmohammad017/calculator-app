@@ -41,4 +41,3 @@ const delete_action = () => {
     updateDisplay_currentNumber(str_current_number);
   }
 };
-delete_action();
