@@ -41,3 +41,8 @@ const delete_action = () => {
     updateDisplay_currentNumber(str_current_number);
   }
 };
+// Add numbers
+const addNewCharacter = (str_input) => {
+  str_current_number.push(str_input);
+  updateDisplay_currentNumber(str_current_number);
+};
