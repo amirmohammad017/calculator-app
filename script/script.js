@@ -8,19 +8,19 @@ const data_operations = document.querySelectorAll("button[data-operation]");
 const data_actions = document.querySelectorAll("button[data-action]");
 
 // Calculations
-let current_number = 123.;
-let previous_number = 0;
-let operation = null;
+let str_current_number = '123.';
+let str_previous_number = '0';
+let str_operation = null;
 
 // **** Helper functions
 // update display UI
-const updateDisplay_previousNumber = (previous_number, operation) => {
+const updateDisplay_previousNumber = (str_previous_number, operation) => {
   ui_prev_number.innerText =
-    (previous_number != null ? previous_number : "") +
+    (str_previous_number != null ? str_previous_number : "") +
     (operation ? operation : "");
 };
-const updateDisplay_currentNumber = (addedNumber) => {
-  ui_current_number.innerText = addedNumber;
+const updateDisplay_currentNumber = (str_current_number) => {
+  ui_current_number.innerText = str_current_number;
 };
 // **** actions
 // clear action
