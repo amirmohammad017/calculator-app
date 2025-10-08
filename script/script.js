@@ -43,6 +43,18 @@ const delete_action = () => {
 };
 // Add numbers
 const addNewCharacter = (str_input) => {
-  str_current_number.push(str_input);
+  if (str_current_number == "0") {
+    str_current_number = str_input;
+  } else {
+    str_current_number += str_input;
+  }
   updateDisplay_currentNumber(str_current_number);
 };
+
+// Events
+input_numbers.forEach((item) => {
+  item.addEventListener("click", () => {
+    const str_new_char = item.innerText;
+    addNewCharacter(str_new_char);
+  });
+});
