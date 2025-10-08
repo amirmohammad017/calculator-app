@@ -8,6 +8,10 @@ const data_operations = document.querySelectorAll("button[data-operation]");
 const clearBtn = document.querySelector('button[data-action="clear"');
 const deleteBtn = document.querySelector('button[data-action="delete"');
 const dotBtn = document.querySelector('button[data-action="dot"');
+const plusBtn = document.querySelector('button[data-operation="+"');
+const minusBtn = document.querySelector('button[data-operation="-"');
+const multipleBtn = document.querySelector('button[data-operation="×"');
+const devideBtn = document.querySelector('button[data-operation="÷"');
 
 // Calculations
 let str_current_number = "0";
@@ -71,4 +75,28 @@ dotBtn.addEventListener("click", () => {
     str_current_number += ".";
     updateDisplay_currentNumber(str_current_number);
   }
+});
+plusBtn.addEventListener("click", () => {
+  calculation(str_previous_number, str_current_number, str_operation);
+  str_operation = "plus";
+  updateDisplay_currentNumber(str_current_number);
+  updateDisplay_previousNumber(str_previous_number, str_operation);
+});
+minusBtn.addEventListener("click", () => {
+  calculation(str_previous_number, str_current_number, str_operation);
+  str_operation = "minus";
+  updateDisplay_currentNumber(str_current_number);
+  updateDisplay_previousNumber(str_previous_number, str_operation);
+});
+multipleBtn.addEventListener("click", () => {
+  calculation(str_previous_number, str_current_number, str_operation);
+  str_operation = "multiple";
+  updateDisplay_currentNumber(str_current_number);
+  updateDisplay_previousNumber(str_previous_number, str_operation);
+});
+devideBtn.addEventListener("click", () => {
+  calculation(str_previous_number, str_current_number, str_operation);
+  str_operation = "devide";
+  updateDisplay_currentNumber(str_current_number);
+  updateDisplay_previousNumber(str_previous_number, str_operation);
 });
