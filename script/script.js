@@ -5,10 +5,12 @@ const ui_current_number = document.querySelector("#curr");
 //  user input & operations & actions
 const input_numbers = document.querySelectorAll(".input-numbers");
 const data_operations = document.querySelectorAll("button[data-operation]");
-const data_actions = document.querySelectorAll("button[data-action]");
+const clearBtn = document.querySelector('button[data-action="clear"');
+const deleteBtn = document.querySelector('button[data-action="delete"');
+const dotBtn = document.querySelector('button[data-action="dot"');
 
 // Calculations
-let str_current_number = "123.241";
+let str_current_number = "0";
 let str_previous_number = "0";
 let str_operation = null;
 
@@ -57,4 +59,16 @@ input_numbers.forEach((item) => {
     const str_new_char = item.innerText;
     addNewCharacter(str_new_char);
   });
+});
+clearBtn.addEventListener("click", () => {
+  clear_action();
+});
+deleteBtn.addEventListener("click", () => {
+  delete_action();
+});
+dotBtn.addEventListener("click", () => {
+  if (str_current_number.indexOf(".") == -1) {
+    str_current_number += ".";
+    updateDisplay_currentNumber(str_current_number);
+  }
 });
