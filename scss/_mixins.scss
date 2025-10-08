@@ -1,0 +1,29 @@
+
+// 🧩 _mixins.scss
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin glass-surface($blur: 10px, $opacity: 0.15) {
+  background: rgba(255, 255, 255, $opacity);
+  -webkit-backdrop-filter: blur($blur);
+  backdrop-filter: blur($blur);
+  box-shadow: $shadow-soft;
+}
+
+@mixin button-style($bg, $hover-bg) {
+  background: $bg;
+  color: $color-text;
+  border: 1px solid rgba($color: #ffffff, $alpha: 0.05);
+  border-radius: $radius;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background: $hover-bg;
+    transform: scale(1.05);
+    box-shadow: $shadow-glow;
+  }
+}

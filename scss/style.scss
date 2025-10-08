@@ -1,0 +1,69 @@
+// 💻 style.scss
+@import "variables";
+@import "mixins";
+@import "config";
+
+.calculator {
+  width: 320px;
+  padding: $padding;
+  margin: 8rem auto 3rem;
+  border-radius: $radius;
+  background: $color-surface;
+  box-shadow: $shadow-soft;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+}
+
+.display {
+  @include glass-surface(6px, 0.08);
+  padding: 1rem;
+  border-radius: $radius;
+  .previous-operand {
+    color: $color-subtext;
+    font-size: 0.9rem;
+  }
+  .current-operand {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: $color-text;
+  }
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+
+  button {
+    @include button-style($color-surface, lighten($color-surface, 5%));
+    padding: 0.8rem;
+    font-size: 1.1rem;
+
+    &[data-operation] {
+      color: $color-operator;
+    }
+
+    &[data-action="equals"] {
+      @include button-style($color-equal, lighten($color-equal, 8%));
+      color: white;
+      font-weight: 600;
+      grid-row: span 2;
+    }
+
+    &[data-action="clear"],
+    &[data-action="delete"] {
+      color: $color-accent;
+    }
+
+    &.zero {
+      grid-column: span 2;
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .calculator {
+    width: 90%;
+  }
+}
