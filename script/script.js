@@ -8,8 +8,8 @@ const data_operations = document.querySelectorAll("button[data-operation]");
 const data_actions = document.querySelectorAll("button[data-action]");
 
 // Calculations
-let str_current_number = '123.';
-let str_previous_number = '0';
+let str_current_number = "123.241";
+let str_previous_number = "0";
 let str_operation = null;
 
 // **** Helper functions
@@ -25,9 +25,20 @@ const updateDisplay_currentNumber = (str_current_number) => {
 // **** actions
 // clear action
 const clear_action = () => {
-  current_number = '0';
-  previous_number = null;
-  operation = null;
-  updateDisplay_previousNumber(previous_number, operation);
-  updateDisplay_currentNumber(current_number);
+  str_current_number = "0";
+  str_previous_number = null;
+  str_operation = null;
+  updateDisplay_previousNumber(str_previous_number, str_operation);
+  updateDisplay_currentNumber(str_current_number);
 };
+// Delete action
+const delete_action = () => {
+  if (str_current_number != "0") {
+    str_current_number = str_current_number.slice(0, -1);
+    if (str_current_number == "") {
+      str_current_number = "0";
+    }
+    updateDisplay_currentNumber(str_current_number);
+  }
+};
+delete_action();
