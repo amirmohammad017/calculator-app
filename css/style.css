@@ -58,12 +58,18 @@ button {
   color: #f0f6fc;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
+  outline: none;
   transition: all 0.2s ease;
   cursor: pointer;
   padding: 0.8rem;
   font-size: 1.1rem;
 }
 .buttons button:hover {
+  background: rgb(32.0178571429, 39.2946428571, 49.4821428571);
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
+}
+.buttons button.pressed {
   background: rgb(32.0178571429, 39.2946428571, 49.4821428571);
   transform: scale(1.05);
   box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
@@ -76,6 +82,7 @@ button {
   color: #f0f6fc;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
+  outline: none;
   transition: all 0.2s ease;
   cursor: pointer;
   color: white;
@@ -83,6 +90,11 @@ button {
   grid-row: span 2;
 }
 .buttons button[data-action=equals]:hover {
+  background: rgb(43.449704142, 166.350295858, 67.0366863905);
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
+}
+.buttons button[data-action=equals].pressed {
   background: rgb(43.449704142, 166.350295858, 67.0366863905);
   transform: scale(1.05);
   box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);

@@ -91,15 +91,12 @@ const calculation = (
   const prev_number =
     str_previous_number == null ? null : Number(str_previous_number);
   const curr_number = Number(str_current_number);
-  // console.log(prev_number, curr_number);
 
   let res = null;
   if (typeof curr_number != "number") {
     res = null;
   } else if (prev_number === null) {
     res = curr_number;
-    console.log(prev_number, curr_number, res);
-    console.log(typeof res);
   } else {
     switch (str_operation) {
       case null:
@@ -122,7 +119,6 @@ const calculation = (
         break;
     }
   }
-  console.log(typeof res);
 
   return res;
 };
@@ -187,7 +183,6 @@ minusBtn.addEventListener("click", () => {
       str_current_number,
       str_operation
     );
-    console.log(result);
 
     str_operation = "minus";
     str_current_number = "0";
@@ -235,6 +230,7 @@ devideBtn.addEventListener("click", () => {
 window.addEventListener("keydown", (e) => {
   e.preventDefault();
   const key = e.key;
+  let btn = null;
   switch (key) {
     case "0":
     case "1":
@@ -246,37 +242,46 @@ window.addEventListener("keydown", (e) => {
     case "7":
     case "8":
     case "9":
-      document.querySelector(`button[data-value="${key}"]`)?.click();
-      break;
-    case ".":
-      document.querySelector(`button[data-action="dot"]`)?.click();
-      break;
-    case "+":
-      document.querySelector(`button[data-operation="+"]`)?.click();
-      break;
-    case "-":
-      document.querySelector(`button[data-operation="-"]`)?.click();
-      break;
-    case "*":
-      document.querySelector(`button[data-operation="×"]`)?.click();
-      break;
-    case "/":
-      document.querySelector(`button[data-operation="÷"]`)?.click();
-      break;
-    case "Enter":
-    case "=":
-      document.querySelector(`button[data-action="equals"]`)?.click();
-      break;
-    case "Backspace":
-      document.querySelector(`button[data-action="delete"]`)?.click();
-      break;
-    case "Escape":
-    case "c":
-      document.querySelector(`button[data-action="clear"]`)?.click();
+      btn = document.querySelector(`button[data-value="${key}"]`);
       break;
 
-    default:
+    case ".":
+      btn = document.querySelector(`button[data-action="dot"]`);
       break;
+
+    case "+":
+      btn = document.querySelector(`button[data-operation="+"]`);
+      break;
+    case "-":
+      btn = document.querySelector(`button[data-operation="-"]`);
+      break;
+    case "*":
+      btn = document.querySelector(`button[data-operation="×"]`);
+      break;
+    case "/":
+      btn = document.querySelector(`button[data-operation="÷"]`);
+      break;
+
+    case "Enter":
+    case "=":
+      btn = document.querySelector(`button[data-action="equals"]`);
+      break;
+
+    case "Backspace":
+      btn = document.querySelector(`button[data-action="delete"]`);
+      break;
+
+    case "Escape":
+    case "c":
+      btn = document.querySelector(`button[data-action="clear"]`);
+      break;
+  }
+
+  if (btn) {
+    btn.click();
+
+    btn.classList.add("pressed");
+    setTimeout(() => btn.classList.remove("pressed"), 150);
   }
 });
 // Start Up
