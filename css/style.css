@@ -34,9 +34,11 @@ button {
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
   padding: 1rem;
+  height: 98px;
   border-radius: 12px;
 }
 .display .previous-operand {
+  height: 22px;
   color: #8b949e;
   font-size: 0.9rem;
 }

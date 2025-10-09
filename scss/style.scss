@@ -18,8 +18,10 @@
 .display {
   @include glass-surface(6px, 0.08);
   padding: 1rem;
+  height: 98px;
   border-radius: $radius;
   .previous-operand {
+    height: 22px;
     color: $color-subtext;
     font-size: 0.9rem;
   }
