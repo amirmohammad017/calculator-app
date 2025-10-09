@@ -20,6 +20,21 @@ let str_previous_number = null;
 let str_operation = null;
 
 // **** Helper functions
+// mobile responsive ** button:active
+document.querySelectorAll("button").forEach((btn) => {
+  btn.addEventListener("touchstart", () => {
+    btn.classList.add("pressed");
+  });
+
+  btn.addEventListener("touchend", () => {
+    btn.classList.remove("pressed");
+  });
+
+  btn.addEventListener("touchcancel", () => {
+    btn.classList.remove("pressed");
+  });
+});
+
 // update display UI
 const updateDisplay_previousNumber = (str_previous_number, str_operation) => {
   let operation;

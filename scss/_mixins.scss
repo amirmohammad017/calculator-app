@@ -21,7 +21,15 @@
   transition: all 0.2s ease;
   cursor: pointer;
 
-  &:hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: $hover-bg;
+      transform: scale(1.05);
+      box-shadow: $shadow-glow;
+    }
+  }
+
+  &:active {
     background: $hover-bg;
     transform: scale(1.05);
     box-shadow: $shadow-glow;
@@ -31,5 +39,4 @@
     transform: scale(1.05);
     box-shadow: $shadow-glow;
   }
-  
 }

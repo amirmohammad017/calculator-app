@@ -5,7 +5,13 @@
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html,
+body {
   width: 100vw;
   font-family: "Poppins", sans-serif;
   background: #0d1117;
@@ -65,7 +71,14 @@ button {
   padding: 0.8rem;
   font-size: 1.1rem;
 }
-.buttons button:hover {
+@media (hover: hover) and (pointer: fine) {
+  .buttons button:hover {
+    background: rgb(32.0178571429, 39.2946428571, 49.4821428571);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
+  }
+}
+.buttons button:active {
   background: rgb(32.0178571429, 39.2946428571, 49.4821428571);
   transform: scale(1.05);
   box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
@@ -90,7 +103,14 @@ button {
   font-weight: 600;
   grid-row: span 2;
 }
-.buttons button[data-action=equals]:hover {
+@media (hover: hover) and (pointer: fine) {
+  .buttons button[data-action=equals]:hover {
+    background: rgb(43.449704142, 166.350295858, 67.0366863905);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
+  }
+}
+.buttons button[data-action=equals]:active {
   background: rgb(43.449704142, 166.350295858, 67.0366863905);
   transform: scale(1.05);
   box-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
