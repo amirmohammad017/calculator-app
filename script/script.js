@@ -5,14 +5,14 @@ const ui_current_number = document.querySelector("#curr");
 //  user input & operations & actions
 const input_numbers = document.querySelectorAll(".input-numbers");
 const data_operations = document.querySelectorAll("button[data-operation]");
-const clearBtn = document.querySelector('button[data-action="clear"');
-const deleteBtn = document.querySelector('button[data-action="delete"');
-const dotBtn = document.querySelector('button[data-action="dot"');
+const clearBtn = document.querySelector('button[data-action="clear"]');
+const deleteBtn = document.querySelector('button[data-action="delete"]');
+const dotBtn = document.querySelector('button[data-action="dot"]');
 const equalBtn = document.querySelector("button.equals");
-const plusBtn = document.querySelector('button[data-operation="+"');
-const minusBtn = document.querySelector('button[data-operation="-"');
-const multipleBtn = document.querySelector('button[data-operation="×"');
-const devideBtn = document.querySelector('button[data-operation="÷"');
+const plusBtn = document.querySelector('button[data-operation="+"]');
+const minusBtn = document.querySelector('button[data-operation="-"]');
+const multipleBtn = document.querySelector('button[data-operation="×"]');
+const devideBtn = document.querySelector('button[data-operation="÷"]');
 
 // display
 let str_current_number = "0";
