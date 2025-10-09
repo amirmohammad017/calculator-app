@@ -18,11 +18,11 @@
 .display {
   @include glass-surface(6px, 0.08);
   padding: 1rem;
-  height: 98px;
+  min-height: 98px;
   border-radius: $radius;
-  overflow:hidden;
+  overflow: hidden;
   .previous-operand {
-    height: 22px;
+    min-height: 22px;
     color: $color-subtext;
     font-size: 0.9rem;
   }
@@ -65,8 +65,53 @@
   }
 }
 
-@media (max-width: 400px) {
+/* 📱 Mobile Style */
+@include mobile {
   .calculator {
-    width: 90%;
+    width: 95%;
+    margin: 3rem auto;
+    padding: 1.5rem; 
+    border-radius: $mobile-radius;
+    box-shadow: $shadow-mobile;
+  }
+
+  .display {
+    padding: 1.5rem; 
+    min-height: 138px;
+    border-radius: $mobile-radius;
+    line-height: 1.6;
+
+    .previous-operand {
+      font-size: $font-md;
+      min-height: 34px;
+    }
+
+    .current-operand {
+      font-size: $font-lg;
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+  }
+
+  .buttons {
+    gap: 0.9rem; 
+    grid-template-columns: repeat(4, 1fr);
+
+    button {
+      padding: 1.3rem 1rem; 
+      font-size: $font-md;
+      border-radius: $mobile-radius;
+      min-height: 64px; 
+
+      &[data-action="equals"] {
+        font-size: calc($font-md + 0.1rem);
+        border-radius: calc($mobile-radius + 2px);
+        min-height: 140px; 
+      }
+
+      &.zero {
+        grid-column: span 2;
+      }
+    }
   }
 }

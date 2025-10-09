@@ -40,3 +40,10 @@
     box-shadow: $shadow-glow;
   }
 }
+
+// mixin for mobile response
+@mixin mobile {
+  @media (max-width: #{$mobile-breakpoint}) {
+    @content;
+  }
+}
