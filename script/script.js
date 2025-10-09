@@ -75,12 +75,14 @@ const showError = () => {
 };
 // Add numbers
 const addNewCharacter = (str_input) => {
-  if (str_current_number == "0") {
-    str_current_number = str_input;
-  } else {
-    str_current_number += str_input;
+  if (str_input.length + str_current_number.length < 16) {
+    if (str_current_number == "0") {
+      str_current_number = str_input;
+    } else {
+      str_current_number += str_input;
+    }
+    updateDisplay_currentNumber(str_current_number);
   }
-  updateDisplay_currentNumber(str_current_number);
 };
 // Calculations
 const calculation = (
@@ -152,7 +154,8 @@ equalBtn.addEventListener("click", () => {
       clear_action();
       str_current_number = "0";
       str_previous_number = "0";
-      ui_current_number.innerText = `= ${result}`;
+      ui_prev_number.innerText = `= ${result}`;
+      ui_current_number.innerText = "0";
     } else {
       showError();
     }
