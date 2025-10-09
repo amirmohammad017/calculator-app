@@ -73,7 +73,9 @@ const calculation = (
   // console.log(prev_number, curr_number);
 
   let res = null;
-  if (prev_number === null) {
+  if (typeof curr_number != "number") {
+    res = null;
+  } else if (prev_number === null) {
     res = curr_number;
     console.log(prev_number, curr_number, res);
     console.log(typeof res);
