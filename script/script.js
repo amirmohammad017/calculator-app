@@ -14,17 +14,37 @@ const minusBtn = document.querySelector('button[data-operation="-"');
 const multipleBtn = document.querySelector('button[data-operation="×"');
 const devideBtn = document.querySelector('button[data-operation="÷"');
 
-// Calculations
+// display
 let str_current_number = "0";
-let str_previous_number = "0";
+let str_previous_number = null;
 let str_operation = null;
 
 // **** Helper functions
 // update display UI
-const updateDisplay_previousNumber = (str_previous_number, operation) => {
+const updateDisplay_previousNumber = (str_previous_number, str_operation) => {
+  let operation;
+  switch (str_operation) {
+    case null:
+      operation = null;
+      break;
+    case "plus":
+      operation = "+";
+      break;
+    case "minus":
+      operation = "-";
+      break;
+    case "multiple":
+      operation = "×";
+      break;
+    case "devide":
+      operation = "÷";
+      break;
+    default:
+      break;
+  }
   ui_prev_number.innerText =
     (str_previous_number != null ? str_previous_number : "") +
-    (operation ? operation : "");
+    (operation ? " " + operation : "");
 };
 const updateDisplay_currentNumber = (str_current_number) => {
   ui_current_number.innerText = str_current_number;
@@ -212,3 +232,5 @@ devideBtn.addEventListener("click", () => {
     showError();
   }
 });
+// Start Up
+updateDisplay_currentNumber(str_current_number);
