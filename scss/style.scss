@@ -13,6 +13,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   gap: 1rem;
+  animation: calculatorFadeIn 0.8s ease-out both;
 }
 
 .display {
@@ -65,18 +66,38 @@
   }
 }
 
+/* ✨ Entrance Animation */
+@keyframes calculatorFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(8px);
+  }
+  60% {
+    opacity: 0.7;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 /* 📱 Mobile Style */
 @include mobile {
   .calculator {
     width: 95%;
     margin: 3rem auto;
-    padding: 1.5rem; 
+    padding: 1.5rem;
     border-radius: $mobile-radius;
     box-shadow: $shadow-mobile;
+    animation: calculatorFadeIn 0.8s ease-out both;
   }
 
   .display {
-    padding: 1.5rem; 
+    padding: 1.5rem;
     min-height: 138px;
     border-radius: $mobile-radius;
     line-height: 1.6;
@@ -94,19 +115,19 @@
   }
 
   .buttons {
-    gap: 0.9rem; 
+    gap: 0.9rem;
     grid-template-columns: repeat(4, 1fr);
 
     button {
-      padding: 1.3rem 1rem; 
+      padding: 1.3rem 1rem;
       font-size: $font-md;
       border-radius: $mobile-radius;
-      min-height: 64px; 
+      min-height: 64px;
 
       &[data-action="equals"] {
         font-size: calc($font-md + 0.1rem);
         border-radius: calc($mobile-radius + 2px);
-        min-height: 140px; 
+        min-height: 140px;
       }
 
       &.zero {

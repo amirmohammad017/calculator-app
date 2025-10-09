@@ -33,6 +33,7 @@ button {
   display: grid;
   grid-template-rows: auto 1fr;
   gap: 1rem;
+  animation: calculatorFadeIn 0.8s ease-out both;
 }
 
 .display {
@@ -128,6 +129,24 @@ button {
   grid-column: span 2;
 }
 
+/* ✨ Entrance Animation */
+@keyframes calculatorFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(8px);
+  }
+  60% {
+    opacity: 0.7;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
 /* 📱 Mobile Style */
 @media (max-width: 480px) {
   .calculator {
@@ -136,6 +155,7 @@ button {
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    animation: calculatorFadeIn 0.8s ease-out both;
   }
   .display {
     padding: 1.5rem;
