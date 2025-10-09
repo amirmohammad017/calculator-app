@@ -141,21 +141,25 @@ plusBtn.addEventListener("click", () => {
   }
 });
 minusBtn.addEventListener("click", () => {
-  const result = calculation(
-    str_previous_number,
-    str_current_number,
-    str_operation
-  );
-  console.log(result);
-
-  str_operation = "minus";
-  str_current_number = "0";
-  if (typeof result == "number") {
-    str_previous_number = result.toString();
-    updateDisplay_currentNumber(str_current_number);
-    updateDisplay_previousNumber(str_previous_number, str_operation);
+  if (str_current_number == "0") {
+    addNewCharacter("-");
   } else {
-    showError();
+    const result = calculation(
+      str_previous_number,
+      str_current_number,
+      str_operation
+    );
+    console.log(result);
+
+    str_operation = "minus";
+    str_current_number = "0";
+    if (typeof result == "number") {
+      str_previous_number = result.toString();
+      updateDisplay_currentNumber(str_current_number);
+      updateDisplay_previousNumber(str_previous_number, str_operation);
+    } else {
+      showError();
+    }
   }
 });
 multipleBtn.addEventListener("click", () => {
