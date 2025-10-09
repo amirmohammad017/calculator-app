@@ -232,5 +232,52 @@ devideBtn.addEventListener("click", () => {
     showError();
   }
 });
+window.addEventListener("keydown", (e) => {
+  e.preventDefault();
+  const key = e.key;
+  switch (key) {
+    case "0":
+    case "1":
+    case "2":
+    case "3":
+    case "4":
+    case "5":
+    case "6":
+    case "7":
+    case "8":
+    case "9":
+      document.querySelector(`button[data-value="${key}"]`)?.click();
+      break;
+    case ".":
+      document.querySelector(`button[data-action="dot"]`)?.click();
+      break;
+    case "+":
+      document.querySelector(`button[data-operation="+"]`)?.click();
+      break;
+    case "-":
+      document.querySelector(`button[data-operation="-"]`)?.click();
+      break;
+    case "*":
+      document.querySelector(`button[data-operation="×"]`)?.click();
+      break;
+    case "/":
+      document.querySelector(`button[data-operation="÷"]`)?.click();
+      break;
+    case "Enter":
+    case "=":
+      document.querySelector(`button[data-action="equals"]`)?.click();
+      break;
+    case "Backspace":
+      document.querySelector(`button[data-action="delete"]`)?.click();
+      break;
+    case "Escape":
+    case "c":
+      document.querySelector(`button[data-action="clear"]`)?.click();
+      break;
+
+    default:
+      break;
+  }
+});
 // Start Up
 updateDisplay_currentNumber(str_current_number);
