@@ -8,6 +8,7 @@ const data_operations = document.querySelectorAll("button[data-operation]");
 const clearBtn = document.querySelector('button[data-action="clear"');
 const deleteBtn = document.querySelector('button[data-action="delete"');
 const dotBtn = document.querySelector('button[data-action="dot"');
+const equalBtn = document.querySelector("button.equals");
 const plusBtn = document.querySelector('button[data-operation="+"');
 const minusBtn = document.querySelector('button[data-operation="-"');
 const multipleBtn = document.querySelector('button[data-operation="×"');
@@ -122,6 +123,23 @@ dotBtn.addEventListener("click", () => {
   if (str_current_number.indexOf(".") == -1) {
     str_current_number += ".";
     updateDisplay_currentNumber(str_current_number);
+  }
+});
+equalBtn.addEventListener("click", () => {
+  if (!(str_current_number == "0" && str_previous_number == "0")) {
+    const result = calculation(
+      str_previous_number,
+      str_current_number,
+      str_operation
+    );
+    if (typeof result == "number") {
+      clear_action();
+      str_current_number = "0";
+      str_previous_number = "0";
+      ui_current_number.innerText = `= ${result}`;
+    } else {
+      showError();
+    }
   }
 });
 plusBtn.addEventListener("click", () => {
